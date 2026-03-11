@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Grade 7 Science – Light</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:#07091f;
+    --navy2:#0d1135;
+    --navy3:#121745;
+    --card:#151a44;
+    --card2:#1a2055;
+    --border:#2a3070;
+    --text:#e8eaff;
+    --muted:#8890c4;
+    --red:#ff4d6d;
+    --orange:#ff8c42;
+    --yellow:#ffd60a;
+    --green:#48e080;
+    --cyan:#00d4ff;
+    --blue:#4d7cff;
+    --indigo:#7b5ea7;
+    --violet:#c084fc;
+    --white:#ffffff;
+    --gold:#ffd700;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:var(--navy);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+  /* STARFIELD */
+  #stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+  .star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--dur,3s) ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(1);}50%{opacity:.9;transform:scale(1.4);}}
+
+  /* SPECTRUM BAR */
+  .spectrum-bar{height:4px;background:linear-gradient(90deg,#ff0000,#ff7700,#ffff00,#00ff00,#0000ff,#4b0082,#9400d3);width:100%;}
+
+  /* HEADER */
+  .app-header{position:relative;z-index:10;padding:24px 32px 16px;background:linear-gradient(180deg,rgba(7,9,31,.98),rgba(13,17,53,.9));border-bottom:1px solid var(--border);}
+  .header-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .header-icon{font-size:2.4rem;filter:drop-shadow(0 0 12px #4d7cff88);}
+  .header-titles h1{font-family:'Exo 2',sans-serif;font-size:1.8rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1;}
+  .header-titles p{color:var(--muted);font-size:.9rem;margin-top:2px;}
+  .progress-wrap{max-width:960px;margin:12px auto 0;display:flex;align-items:center;gap:12px;}
+  .progress-bar-bg{flex:1;height:8px;background:var(--border);border-radius:99px;overflow:hidden;}
+  .progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:99px;transition:width .5s ease;width:0%;}
+  .progress-label{font-size:.78rem;color:var(--muted);white-space:nowrap;}
+  .badge-area{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;max-width:960px;margin-left:auto;margin-right:auto;}
+  .badge{background:var(--card2);border:1px solid var(--border);border-radius:99px;padding:3px 12px;font-size:.75rem;color:var(--muted);transition:all .3s;}
+  .badge.earned{background:linear-gradient(135deg,var(--cyan)22,var(--violet)22);border-color:var(--cyan);color:var(--cyan);}
+
+  /* TABS */
+  .tabs-outer{position:relative;z-index:10;background:var(--navy2);border-bottom:1px solid var(--border);overflow-x:auto;}
+  .tabs{display:flex;max-width:960px;margin:0 auto;min-width:600px;}
+  .tab-btn{flex:1;padding:12px 8px;font-family:'Exo 2',sans-serif;font-size:.78rem;font-weight:700;background:none;border:none;color:var(--muted);cursor:pointer;transition:all .25s;border-bottom:3px solid transparent;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em;}
+  .tab-btn:hover{color:var(--text);background:rgba(77,124,255,.07);}
+  .tab-btn.active{color:var(--cyan);border-bottom-color:var(--cyan);}
+  .tab-btn.locked{opacity:.35;cursor:not-allowed;}
+
+  /* MAIN */
+  .main{max-width:960px;margin:0 auto;padding:32px 20px 80px;position:relative;z-index:10;}
+
+  /* SECTIONS */
+  .section{display:none;}
+  .section.active{display:block;}
+
+  /* CARDS */
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px;}
+  .card-accent{border-left:4px solid var(--cyan);}
+  .card h2{font-family:'Exo 2',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:12px;color:var(--white);}
+  .card h3{font-family:'Exo 2',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:8px;color:var(--cyan);}
+  .card p{line-height:1.75;color:var(--text);margin-bottom:10px;}
+  .card p:last-child{margin-bottom:0;}
+
+  /* SECTION HERO */
+  .section-hero{text-align:center;padding:32px 20px 24px;margin-bottom:24px;}
+  .section-hero .hero-icon{font-size:3.5rem;margin-bottom:12px;display:block;filter:drop-shadow(0 0 16px var(--cyan));}
+  .section-hero h1{font-family:'Exo 2',sans-serif;font-size:2rem;font-weight:900;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .section-hero p{color:var(--muted);font-size:.95rem;margin-top:8px;}
+
+  /* KEY WORDS */
+  .keywords{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+  .kw{background:var(--navy3);border:1px solid var(--border);border-radius:8px;padding:4px 12px;font-size:.8rem;font-weight:700;color:var(--cyan);}
+
+  /* INFO GRID */
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0;}
+  .info-tile{background:var(--navy3);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;}
+  .info-tile .tile-icon{font-size:1.8rem;margin-bottom:6px;}
+  .info-tile h4{font-family:'Exo 2',sans-serif;font-size:.9rem;font-weight:700;color:var(--white);margin-bottom:4px;}
+  .info-tile p{font-size:.82rem;color:var(--muted);line-height:1.5;}
+
+  /* SPECTRUM DISPLAY */
+  .spectrum-display{background:var(--navy3);border:1px solid var(--border);border-radius:14px;padding:20px;margin:16px 0;}
+  .spectrum-colours{display:flex;border-radius:8px;overflow:hidden;height:40px;margin:10px 0;}
+  .sc{flex:1;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;color:#fff;text-shadow:0 1px 3px #0006;letter-spacing:.03em;}
+  .colour-labels{display:flex;margin-top:6px;text-align:center;}
+  .colour-labels span{flex:1;font-size:.7rem;color:var(--muted);}
+
+  /* ROY TABLE */
+  .roy-table{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap;}
+  .roy-chip{padding:8px 14px;border-radius:8px;font-family:'Exo 2',sans-serif;font-weight:800;font-size:.85rem;color:#fff;text-shadow:0 1px 4px #0005;}
+
+  /* PRIMARY COLOURS VENN */
+  .venn-container{display:flex;justify-content:center;margin:16px 0;}
+  .venn-wrap{position:relative;width:260px;height:220px;}
+  .venn-circle{position:absolute;width:120px;height:120px;border-radius:50%;opacity:.65;}
+  .vc-red{background:var(--red);top:10px;left:30px;}
+  .vc-green{background:var(--green);top:10px;right:30px;}
+  .vc-blue{background:var(--blue);bottom:20px;left:50%;transform:translateX(-50%);}
+  .venn-label{position:absolute;font-family:'Exo 2',sans-serif;font-size:.72rem;font-weight:800;color:#fff;text-shadow:0 1px 3px #0008;}
+  .vl-r{top:48px;left:20px;}
+  .vl-g{top:48px;right:12px;}
+  .vl-b{bottom:18px;left:50%;transform:translateX(-50%);}
+  .vl-yellow{top:24px;left:50%;transform:translateX(-50%);color:var(--yellow);}
+  .vl-magenta{top:82px;left:24px;color:#ff66ff;}
+  .vl-cyan{top:82px;right:16px;color:var(--cyan);}
+  .vl-white{top:60px;left:50%;transform:translateX(-50%);color:#fff;}
+
+  /* COLOUR TABLE */
+  .colour-table{width:100%;border-collapse:collapse;margin:14px 0;}
+  .colour-table th{background:var(--navy3);color:var(--cyan);font-family:'Exo 2',sans-serif;font-size:.82rem;padding:9px 12px;text-align:left;border-bottom:2px solid var(--border);}
+  .colour-table td{padding:8px 12px;font-size:.85rem;border-bottom:1px solid var(--border);}
+  .colour-table tr:last-child td{border-bottom:none;}
+  .colour-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle;}
+
+  /* GALAXY SHAPES */
+  .galaxy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0;}
+  .galaxy-card{background:var(--navy3);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;}
+  .galaxy-shape{width:70px;height:70px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;}
+  .galaxy-card h4{font-family:'Exo 2',sans-serif;font-size:.88rem;font-weight:800;color:var(--white);margin-bottom:4px;}
+  .galaxy-card p{font-size:.78rem;color:var(--muted);}
+
+  /* ASTEROID FACTS */
+  .asteroid-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0;}
+  .af{background:var(--navy3);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+  .af .num{font-family:'Exo 2',sans-serif;font-size:1.5rem;font-weight:900;color:var(--orange);}
+  .af p{font-size:.78rem;color:var(--muted);margin-top:4px;}
+
+  /* ALERT BOX */
+  .alert{border-radius:12px;padding:14px 18px;margin:14px 0;display:flex;gap:12px;align-items:flex-start;}
+  .alert.info{background:rgba(77,124,255,.12);border:1px solid rgba(77,124,255,.3);}
+  .alert.warn{background:rgba(255,212,10,.1);border:1px solid rgba(255,212,10,.3);}
+  .alert.fact{background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.3);}
+  .alert .alert-icon{font-size:1.2rem;flex-shrink:0;margin-top:2px;}
+  .alert .alert-text{font-size:.88rem;line-height:1.65;}
+  .alert strong{color:var(--yellow);}
+
+  /* INLINE QUESTIONS */
+  .inline-q{background:var(--navy3);border:2px solid var(--border);border-radius:14px;padding:20px;margin:20px 0;}
+  .inline-q h4{font-family:'Exo 2',sans-serif;font-size:.9rem;font-weight:800;color:var(--yellow);margin-bottom:4px;letter-spacing:.03em;text-transform:uppercase;}
+  .inline-q p{font-size:.95rem;color:var(--white);margin:8px 0 14px;font-weight:600;}
+  .iq-opts{display:flex;flex-direction:column;gap:8px;}
+  .iq-opt{background:var(--card2);border:2px solid var(--border);border-radius:10px;padding:10px 16px;font-size:.88rem;cursor:pointer;transition:all .2s;text-align:left;color:var(--text);}
+  .iq-opt:hover:not(:disabled){border-color:var(--cyan);background:rgba(0,212,255,.08);color:var(--white);}
+  .iq-opt.correct-ans{border-color:var(--green)!important;background:rgba(72,224,128,.15)!important;color:var(--green)!important;}
+  .iq-opt.wrong-ans{border-color:var(--red)!important;background:rgba(255,77,109,.12)!important;color:var(--red)!important;}
+  .iq-opt:disabled{cursor:default;}
+  .iq-feedback{font-size:.85rem;margin-top:10px;padding:10px 14px;border-radius:8px;display:none;}
+  .iq-feedback.show{display:block;}
+  .iq-feedback.correct{background:rgba(72,224,128,.15);border:1px solid var(--green);color:var(--green);}
+  .iq-feedback.wrong{background:rgba(255,77,109,.1);border:1px solid var(--red);color:#ffaab8;}
+
+  /* INTERACTIVE: PRISM */
+  .prism-demo{background:var(--navy3);border:1px solid var(--border);border-radius:14px;padding:20px;margin:16px 0;text-align:center;}
+  .prism-demo canvas{border-radius:8px;max-width:100%;}
+  .prism-demo p{font-size:.82rem;color:var(--muted);margin-top:8px;}
+
+  /* INTERACTIVE: FILTER DEMO */
+  .filter-demo{background:var(--navy3);border:1px solid var(--border);border-radius:14px;padding:20px;margin:16px 0;}
+  .filter-demo h3{font-family:'Exo 2',sans-serif;font-size:1rem;font-weight:700;color:var(--cyan);margin-bottom:12px;}
+  .filter-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+  .filter-btn{padding:8px 18px;border-radius:99px;border:2px solid transparent;font-family:'Exo 2',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .2s;background:var(--card);}
+  .filter-btn:hover{transform:scale(1.05);}
+  .filter-result{border-radius:10px;padding:14px;text-align:center;transition:all .4s;min-height:60px;display:flex;align-items:center;justify-content:center;}
+  .filter-result p{font-family:'Exo 2',sans-serif;font-weight:700;font-size:1rem;}
+
+  /* NAV BUTTONS */
+  .nav-row{display:flex;justify-content:space-between;margin-top:28px;gap:12px;}
+  .nav-btn{padding:12px 28px;border-radius:10px;border:none;font-family:'Exo 2',sans-serif;font-weight:700;font-size:.92rem;cursor:pointer;transition:all .2s;}
+  .nav-btn.prev{background:var(--card2);color:var(--muted);border:1px solid var(--border);}
+  .nav-btn.prev:hover{color:var(--text);}
+  .nav-btn.next{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;}
+  .nav-btn.next:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(77,124,255,.4);}
+
+  /* WELCOME */
+  .welcome-hero{text-align:center;padding:20px 0 32px;}
+  .welcome-hero .big-icon{font-size:5rem;display:block;margin-bottom:16px;animation:float 3s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}  }
+  .welcome-hero h1{font-family:'Exo 2',sans-serif;font-size:2.4rem;font-weight:900;line-height:1.15;margin-bottom:10px;}
+  .welcome-hero h1 span{background:linear-gradient(90deg,var(--yellow),var(--orange),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .welcome-hero p{color:var(--muted);font-size:1rem;max-width:520px;margin:0 auto 24px;}
+
+  .profile-form{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;max-width:460px;margin:0 auto;}
+  .form-row{margin-bottom:16px;}
+  .form-row label{display:block;font-family:'Exo 2',sans-serif;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+  .form-row input{width:100%;background:var(--navy3);border:2px solid var(--border);border-radius:8px;padding:10px 14px;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--text);outline:none;transition:border-color .2s;}
+  .form-row input:focus{border-color:var(--cyan);}
+  .form-row input[readonly]{opacity:.6;cursor:not-allowed;}
+  .start-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));border:none;border-radius:10px;font-family:'Exo 2',sans-serif;font-size:1.05rem;font-weight:800;color:#fff;cursor:pointer;transition:all .2s;letter-spacing:.05em;}
+  .start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,212,255,.35);}
+
+  .topic-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0;}
+  .topic-pill{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;align-items:center;gap:10px;}
+  .topic-pill .tp-icon{font-size:1.5rem;}
+  .topic-pill h4{font-family:'Exo 2',sans-serif;font-size:.82rem;font-weight:700;color:var(--text);}
+  .topic-pill p{font-size:.75rem;color:var(--muted);margin-top:1px;}
+
+  /* MATCH GAME */
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0;}
+  .match-col h3{font-family:'Exo 2',sans-serif;font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
+  .match-item{background:var(--card2);border:2px solid var(--border);border-radius:10px;padding:11px 14px;font-size:.88rem;cursor:pointer;transition:all .2s;margin-bottom:8px;}
+  .match-item:hover{border-color:var(--cyan);}
+  .match-item.selected-left{border-color:var(--yellow);background:rgba(255,214,10,.1);}
+  .match-item.selected-right{border-color:var(--yellow);background:rgba(255,214,10,.1);}
+  .match-item.matched-correct{border-color:var(--green);background:rgba(72,224,128,.12);color:var(--green);cursor:default;}
+  .match-item.matched-wrong{border-color:var(--red);background:rgba(255,77,109,.1);cursor:default;animation:shake .3s ease;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}  }
+  .match-feedback{text-align:center;margin:12px 0;font-family:'Exo 2',sans-serif;font-weight:700;font-size:.95rem;}
+  .match-check-btn{display:block;margin:14px auto 0;padding:10px 28px;background:linear-gradient(135deg,var(--blue),var(--cyan));border:none;border-radius:10px;font-family:'Exo 2',sans-serif;font-weight:700;font-size:.9rem;color:#fff;cursor:pointer;transition:all .2s;}
+  .match-check-btn:hover{transform:translateY(-2px);}
+
+  /* QUIZ */
+  .quiz-header{text-align:center;margin-bottom:24px;}
+  .quiz-header h2{font-family:'Exo 2',sans-serif;font-size:1.5rem;font-weight:900;color:var(--white);}
+  .quiz-header p{color:var(--muted);font-size:.9rem;margin-top:6px;}
+  .q-count{display:inline-block;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:4px 14px;font-size:.8rem;color:var(--cyan);font-family:'Exo 2',sans-serif;font-weight:700;margin-bottom:16px;}
+  .quiz-q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px;}
+  .quiz-q .q-text{font-size:.98rem;font-weight:700;color:var(--white);margin-bottom:14px;line-height:1.55;}
+  .quiz-opts{display:flex;flex-direction:column;gap:8px;}
+  .quiz-opt{background:var(--navy3);border:2px solid var(--border);border-radius:10px;padding:10px 16px;font-size:.88rem;cursor:pointer;transition:all .2s;text-align:left;color:var(--text);}
+  .quiz-opt:hover:not(:disabled){border-color:var(--blue);background:rgba(77,124,255,.1);}
+  .quiz-opt.selected{border-color:var(--blue);background:rgba(77,124,255,.15);color:var(--white);}
+  .quiz-opt.correct-ans{border-color:var(--green)!important;background:rgba(72,224,128,.15)!important;color:var(--green)!important;}
+  .quiz-opt.wrong-ans{border-color:var(--red)!important;background:rgba(255,77,109,.12)!important;color:var(--red)!important;}
+  .quiz-opt:disabled{cursor:default;}
+  .quiz-nav{display:flex;justify-content:space-between;margin-top:16px;gap:10px;}
+  .submit-btn{display:block;width:100%;padding:14px;background:linear-gradient(135deg,var(--violet),var(--blue));border:none;border-radius:12px;font-family:'Exo 2',sans-serif;font-weight:800;font-size:1rem;color:#fff;cursor:pointer;transition:all .2s;margin-top:20px;letter-spacing:.04em;}
+  .submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,94,167,.4);}
+  .review-btn{padding:10px 22px;background:var(--card2);border:1px solid var(--border);border-radius:8px;font-family:'Exo 2',sans-serif;font-weight:700;font-size:.85rem;color:var(--text);cursor:pointer;margin-top:12px;transition:all .2s;}
+  .review-btn:hover{border-color:var(--cyan);color:var(--cyan);}
+
+  /* RESULTS */
+  .results-hero{text-align:center;padding:24px 0;}
+  .results-hero .score-ring{width:140px;height:140px;border-radius:50%;border:5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;margin:0 auto 20px;position:relative;background:var(--card);}
+  .results-hero .score-ring::before{content:'';position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--cyan) var(--pct,0%),transparent 0);z-index:-1;}
+  .score-num{font-family:'Exo 2',sans-serif;font-size:2.2rem;font-weight:900;color:var(--white);}
+  .score-label{font-size:.75rem;color:var(--muted);}
+  .results-hero h2{font-family:'Exo 2',sans-serif;font-size:1.6rem;font-weight:900;margin-bottom:8px;}
+  .results-hero p{color:var(--muted);font-size:.95rem;}
+  .cert{background:linear-gradient(135deg,var(--card2),var(--navy3));border:2px solid var(--cyan);border-radius:16px;padding:28px;text-align:center;margin:20px 0;position:relative;overflow:hidden;}
+  .cert::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(0,212,255,.08),transparent 60%);}
+  .cert h3{font-family:'Exo 2',sans-serif;font-size:1rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;}
+  .cert h2{font-family:'Exo 2',sans-serif;font-size:1.5rem;font-weight:900;color:var(--white);margin-bottom:4px;}
+  .cert p{color:var(--muted);font-size:.9rem;margin-bottom:16px;}
+  .cert .cert-name{font-family:'Exo 2',sans-serif;font-size:1.8rem;font-weight:900;color:var(--cyan);margin:10px 0;}
+  .cert .cert-stars{font-size:1.4rem;letter-spacing:4px;margin:8px 0;}
+  .print-btn{padding:11px 28px;background:linear-gradient(135deg,var(--yellow),var(--orange));border:none;border-radius:10px;font-family:'Exo 2',sans-serif;font-weight:800;font-size:.88rem;color:#111;cursor:pointer;margin-top:8px;transition:all .2s;}
+  .print-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,140,66,.4);}
+  .reset-btn{padding:11px 28px;background:var(--card2);border:1px solid var(--border);border-radius:10px;font-family:'Exo 2',sans-serif;font-weight:700;font-size:.88rem;color:var(--muted);cursor:pointer;margin-top:8px;margin-left:10px;transition:all .2s;}
+  .reset-btn:hover{color:var(--red);border-color:var(--red);}
+
+  /* FOOTER */
+  .app-footer{position:relative;z-index:10;background:var(--navy2);border-top:1px solid var(--border);padding:16px 20px;text-align:center;font-size:.8rem;color:var(--muted);display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;}
+
+  /* CONFETTI */
+  .confetti-piece{position:fixed;width:10px;height:10px;border-radius:2px;pointer-events:none;animation:confettifall var(--dur,1.5s) ease-in forwards;z-index:9999;}
+  @keyframes confettifall{0%{transform:translateY(-10px) rotate(0);opacity:1;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+
+  /* PRINT */
+  @media print{
+    #stars,header,.tabs-outer,nav,button:not(.print-btn),.nav-row{display:none!important;}
+    body{background:#fff!important;color:#000!important;}
+    .cert{border:3px solid #000!important;}
+    .cert h2,.cert h3,.cert p,.cert-name{color:#000!important;}
+  }
+
+  @media(max-width:600px){
+    .match-grid{grid-template-columns:1fr;}
+    .header-titles h1{font-size:1.4rem;}
+    .galaxy-grid{grid-template-columns:1fr 1fr;}
+    .welcome-hero h1{font-size:1.8rem;}
+    .venn-wrap{width:220px;height:190px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- STARS -->
+<div id="stars"></div>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="spectrum-bar"></div>
+  <div class="header-inner" style="margin-top:12px;">
+    <div class="header-icon">🔭</div>
+    <div class="header-titles">
+      <h1>Chapter 6 · Light</h1>
+      <p>Grade 7 Science &nbsp;·&nbsp; Stage 8 Learner's Book</p>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progFill"></div></div>
+    <div class="progress-label" id="progLabel">0% complete</div>
+  </div>
+  <div class="badge-area">
+    <div class="badge" id="b0">🌟 Explorer</div>
+    <div class="badge" id="b1">🌈 Rainbow Master</div>
+    <div class="badge" id="b2">🎨 Colour Scientist</div>
+    <div class="badge" id="b3">🌌 Galaxy Guide</div>
+    <div class="badge" id="b4">🪨 Asteroid Ace</div>
+    <div class="badge" id="b5">🏆 Light Champion</div>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="tabs-outer">
+  <div class="tabs">
+    <button class="tab-btn active" data-sec="0" onclick="updateTab(0)">Welcome</button>
+    <button class="tab-btn locked" data-sec="1" onclick="updateTab(1)">6.3 Rainbows</button>
+    <button class="tab-btn locked" data-sec="2" onclick="updateTab(2)">6.4 Colours</button>
+    <button class="tab-btn locked" data-sec="3" onclick="updateTab(3)">6.5 Galaxies</button>
+    <button class="tab-btn locked" data-sec="4" onclick="updateTab(4)">6.6 Asteroids</button>
+    <button class="tab-btn locked" data-sec="5" onclick="updateTab(5)">Match</button>
+    <button class="tab-btn locked" data-sec="6" onclick="updateTab(6)">Quiz</button>
+    <button class="tab-btn locked" data-sec="7" onclick="updateTab(7)">Results</button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+<!-- ===== SEC 0: WELCOME ===== -->
+<div class="section active" id="sec-0">
+  <div class="welcome-hero">
+    <span class="big-icon">🌈</span>
+    <h1>Welcome to<br/><span>Chapter 6 · Light</span></h1>
+    <p>Explore dispersion, colour, galaxies and asteroids in this interactive science module.</p>
+  </div>
+
+  <div class="topic-list">
+    <div class="topic-pill"><span class="tp-icon">🌈</span><div><h4>6.3 Making Rainbows</h4><p>Prisms, dispersion & the spectrum</p></div></div>
+    <div class="topic-pill"><span class="tp-icon">🎨</span><div><h4>6.4 Colours of Light</h4><p>Primary colours, filters & seeing colour</p></div></div>
+    <div class="topic-pill"><span class="tp-icon">🌌</span><div><h4>6.5 Galaxies</h4><p>The Milky Way, galaxy shapes & composition</p></div></div>
+    <div class="topic-pill"><span class="tp-icon">🪨</span><div><h4>6.6 Rocks in Space</h4><p>Asteroids, Ceres & impacts on Earth</p></div></div>
+  </div>
+
+  <div class="profile-form">
+    <div class="form-row">
+      <label>Your Name</label>
+      <input type="text" id="studentName" placeholder="Enter your name"/>
+    </div>
+    <div class="form-row">
+      <label>Grade</label>
+      <input type="text" value="Grade 7" readonly/>
+    </div>
+    <div class="form-row">
+      <label>Class / Section</label>
+      <input type="text" id="studentSection" placeholder="e.g. 7A"/>
+    </div>
+    <button class="start-btn" onclick="startModule()">🚀 Begin Learning</button>
+  </div>
+</div>
+
+<!-- ===== SEC 1: 6.3 MAKING RAINBOWS ===== -->
+<div class="section" id="sec-1">
+  <div class="section-hero">
+    <span class="hero-icon">🌈</span>
+    <h1>6.3 Making Rainbows</h1>
+    <p>White light, dispersion and the spectrum</p>
+  </div>
+
+  <div class="keywords">
+    <span class="kw">dispersion</span><span class="kw">prism</span><span class="kw">spectrum</span><span class="kw">triangular</span><span class="kw">refraction</span>
+  </div>
+
+  <div class="card card-accent">
+    <h2>Newton's Discovery (1666)</h2>
+    <p>Isaac Newton showed that white light could be <strong>split into different colours</strong>. He used a glass block shaped like a triangle — a <strong>triangular prism</strong> — to separate light from the Sun into a rainbow of colours on a screen.</p>
+    <p>This was a major discovery: white light is not a single colour — it is made up of <em>many</em> colours combined.</p>
+  </div>
+
+  <div class="spectrum-display">
+    <h3 style="font-family:'Exo 2',sans-serif;font-weight:700;color:var(--white);margin-bottom:10px;">The Visible Spectrum</h3>
+    <div class="spectrum-colours">
+      <div class="sc" style="background:#e00000;">R</div>
+      <div class="sc" style="background:#ff7700;">O</div>
+      <div class="sc" style="background:#ffd000;">Y</div>
+      <div class="sc" style="background:#00bb00;">G</div>
+      <div class="sc" style="background:#0000dd;">B</div>
+      <div class="sc" style="background:#4b0082;">I</div>
+      <div class="sc" style="background:#8b00ff;">V</div>
+    </div>
+    <div class="colour-labels">
+      <span>Red</span><span>Orange</span><span>Yellow</span><span>Green</span><span>Blue</span><span>Indigo</span><span>Violet</span>
+    </div>
+    <div class="alert fact" style="margin-top:14px;">
+      <span class="alert-icon">💡</span>
+      <span class="alert-text"><strong>Memory trick:</strong> Remember the order using the name <strong>ROY G. BIV</strong> — Red, Orange, Yellow, Green, Blue, Indigo, Violet.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Dispersion</h2>
+    <p><strong>Dispersion</strong> means splitting white light into its different colours. It happens because each colour of light is <strong>refracted through a slightly different angle</strong> when it passes through a prism.</p>
+    <div class="info-grid">
+      <div class="info-tile"><div class="tile-icon">🔴</div><h4>Red light</h4><p>Refracted through the <strong>smallest</strong> angle</p></div>
+      <div class="info-tile"><div class="tile-icon">🔵</div><h4>Violet light</h4><p>Refracted through the <strong>largest</strong> angle</p></div>
+      <div class="info-tile"><div class="tile-icon">🔺</div><h4>Triangular prism</h4><p>A solid glass shape used to demonstrate dispersion</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>How Rainbows Form</h2>
+    <p>A rainbow forms when <strong>water droplets in the air</strong> cause dispersion of sunlight. The light is also reflected from inside each droplet.</p>
+    <div class="info-grid">
+      <div class="info-tile"><div class="tile-icon">☀️</div><h4>Sun must shine</h4><p>Bright sunlight is needed as the light source</p></div>
+      <div class="info-tile"><div class="tile-icon">🌧️</div><h4>Rain or water drops</h4><p>Droplets disperse the white light into colours</p></div>
+      <div class="info-tile"><div class="tile-icon">🔄</div><h4>Sun behind you</h4><p>Water drops reflect light back toward the observer</p></div>
+    </div>
+    <div class="alert warn" style="margin-top:10px;">
+      <span class="alert-icon">⚠️</span>
+      <span class="alert-text"><strong>You will never see a rainbow at night</strong> — there is no sunlight to provide the light source.</span>
+    </div>
+  </div>
+
+  <!-- INLINE Q 1.1 -->
+  <div class="inline-q">
+    <h4>✅ Check Your Understanding — Q1</h4>
+    <p>What name is given to the process of white light being split into different colours?</p>
+    <div class="iq-opts" id="iq1-1">
+      <button class="iq-opt" onclick="checkInlineQ('iq1-1',0,'iq1-1-fb',1)">A) Refraction</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq1-1',1,'iq1-1-fb',1)">B) Dispersion</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq1-1',2,'iq1-1-fb',1)">C) Reflection</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq1-1',3,'iq1-1-fb',1)">D) Conduction</button>
+    </div>
+    <div class="iq-feedback" id="iq1-1-fb"></div>
+  </div>
+
+  <!-- INLINE Q 1.2 -->
+  <div class="inline-q">
+    <h4>✅ Check Your Understanding — Q2</h4>
+    <p>Which colour of light is refracted through the <em>largest</em> angle when passing through a prism?</p>
+    <div class="iq-opts" id="iq1-2">
+      <button class="iq-opt" onclick="checkInlineQ('iq1-2',0,'iq1-2-fb',3)">A) Red</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq1-2',1,'iq1-2-fb',3)">B) Green</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq1-2',2,'iq1-2-fb',3)">C) Orange</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq1-2',3,'iq1-2-fb',3)">D) Violet</button>
+    </div>
+    <div class="iq-feedback" id="iq1-2-fb"></div>
+  </div>
+
+  <!-- INLINE Q 1.3 -->
+  <div class="inline-q">
+    <h4>✅ Check Your Understanding — Q3</h4>
+    <p>Which condition is required to see a rainbow in the sky?</p>
+    <div class="iq-opts" id="iq1-3">
+      <button class="iq-opt" onclick="checkInlineQ('iq1-3',0,'iq1-3-fb',2)">A) The Sun must be directly in front of you</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq1-3',1,'iq1-3-fb',2)">B) It must be a cloudy night</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq1-3',2,'iq1-3-fb',2)">C) The Sun must be behind you with rain ahead</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq1-3',3,'iq1-3-fb',2)">D) There must be no water in the air</button>
+    </div>
+    <div class="iq-feedback" id="iq1-3-fb"></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn prev" onclick="updateTab(0)">← Back</button>
+    <button class="nav-btn next" onclick="updateTab(2)">6.4 Colours of Light →</button>
+  </div>
+</div>
+
+<!-- ===== SEC 2: 6.4 COLOURS OF LIGHT ===== -->
+<div class="section" id="sec-2">
+  <div class="section-hero">
+    <span class="hero-icon">🎨</span>
+    <h1>6.4 Colours of Light</h1>
+    <p>Primary colours, adding, subtracting and seeing colour</p>
+  </div>
+
+  <div class="keywords">
+    <span class="kw">primary colours</span><span class="kw">cyan</span><span class="kw">magenta</span><span class="kw">absorbed</span><span class="kw">transmitted</span><span class="kw">coloured filters</span><span class="kw">subtraction</span><span class="kw">non-luminous</span>
+  </div>
+
+  <div class="card card-accent">
+    <h2>Primary Colours of Light</h2>
+    <p>Although white light contains seven colours, there are only <strong>three primary colours of light</strong> — colours from which all other colours of light can be made:</p>
+    <div class="roy-table">
+      <span class="roy-chip" style="background:var(--red);">🔴 Red</span>
+      <span class="roy-chip" style="background:#22aa22;">🟢 Green</span>
+      <span class="roy-chip" style="background:var(--blue);">🔵 Blue</span>
+    </div>
+    <div class="alert info" style="margin-top:10px;">
+      <span class="alert-icon">ℹ️</span>
+      <span class="alert-text">These are <strong>different</strong> from the primary colours used in paints. Light mixes differently from paint pigments.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Adding Colours of Light</h2>
+    <p>When primary colours of light <strong>overlap</strong>, they combine to produce new colours:</p>
+
+    <div class="venn-container">
+      <div class="venn-wrap">
+        <div class="venn-circle vc-red"></div>
+        <div class="venn-circle vc-green"></div>
+        <div class="venn-circle vc-blue"></div>
+        <span class="venn-label vl-r">Red</span>
+        <span class="venn-label vl-g">Green</span>
+        <span class="venn-label vl-b">Blue</span>
+        <span class="venn-label vl-yellow">Yellow</span>
+        <span class="venn-label vl-magenta">Magenta</span>
+        <span class="venn-label vl-cyan">Cyan</span>
+        <span class="venn-label vl-white">White</span>
+      </div>
+    </div>
+
+    <table class="colour-table">
+      <tr><th>Combination</th><th>Result</th></tr>
+      <tr><td>Red + Green</td><td><span class="colour-dot" style="background:var(--yellow);"></span>Yellow</td></tr>
+      <tr><td>Red + Blue</td><td><span class="colour-dot" style="background:#ff66ff;"></span>Magenta</td></tr>
+      <tr><td>Blue + Green</td><td><span class="colour-dot" style="background:var(--cyan);"></span>Cyan</td></tr>
+      <tr><td>Red + Green + Blue</td><td><span class="colour-dot" style="background:#fff;border:1px solid #444;"></span>White</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Subtracting Colours — Coloured Filters</h2>
+    <p>A <strong>coloured filter</strong> only allows light of its own colour to pass through (<strong>transmitted</strong>). All other colours are <strong>absorbed</strong>. This is called <em>subtraction of light</em>.</p>
+    <p>Example: A red filter placed in front of white light — only red passes through; the other six colours are absorbed.</p>
+
+    <!-- INTERACTIVE FILTER DEMO -->
+    <div class="filter-demo">
+      <h3>🔬 Interactive Filter Demo</h3>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px;">Choose a filter colour — see what light gets through:</p>
+      <div class="filter-controls">
+        <button class="filter-btn" style="border-color:var(--red);color:var(--red);" onclick="showFilter('red')">Red Filter</button>
+        <button class="filter-btn" style="border-color:var(--green);color:var(--green);" onclick="showFilter('green')">Green Filter</button>
+        <button class="filter-btn" style="border-color:var(--blue);color:var(--blue);" onclick="showFilter('blue')">Blue Filter</button>
+        <button class="filter-btn" style="border-color:var(--yellow);color:var(--yellow);" onclick="showFilter('yellow')">Yellow Filter</button>
+        <button class="filter-btn" style="border-color:var(--muted);color:var(--muted);" onclick="showFilter('none')">No Filter</button>
+      </div>
+      <div class="filter-result" id="filterResult" style="background:linear-gradient(90deg,#e00,#f70,#fd0,#0b0,#00d,#408,#80f);">
+        <p style="color:#fff;text-shadow:0 1px 4px #000a;">White light — all 7 colours present</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Seeing Colours</h2>
+    <p>When you look at a <strong>non-luminous</strong> object (one that doesn't emit its own light), you see the colour of light it <strong>reflects</strong>. All other colours are <strong>absorbed</strong>.</p>
+    <div class="info-grid">
+      <div class="info-tile"><div class="tile-icon" style="color:var(--yellow);">🌻</div><h4>Yellow flower</h4><p>Reflects yellow light, absorbs the other 6 colours</p></div>
+      <div class="info-tile"><div class="tile-icon">⬜</div><h4>White object</h4><p>Reflects all colours in white light equally</p></div>
+      <div class="info-tile"><div class="tile-icon">⬛</div><h4>Black object</h4><p>Absorbs all colours — reflects none</p></div>
+    </div>
+    <div class="alert warn" style="margin-top:10px;">
+      <span class="alert-icon">🔍</span>
+      <span class="alert-text">A <strong>red cube in green light appears black</strong> — because red objects only reflect red, and there is no red light available. They absorb the green light and reflect nothing.</span>
+    </div>
+  </div>
+
+  <!-- INLINE Q 2.1 -->
+  <div class="inline-q">
+    <h4>✅ Check Your Understanding — Q1</h4>
+    <p>What are the three primary colours of light?</p>
+    <div class="iq-opts" id="iq2-1">
+      <button class="iq-opt" onclick="checkInlineQ('iq2-1',0,'iq2-1-fb',1)">A) Red, Yellow, Blue</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq2-1',1,'iq2-1-fb',1)">B) Red, Green, Blue</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq2-1',2,'iq2-1-fb',1)">C) Cyan, Magenta, Yellow</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq2-1',3,'iq2-1-fb',1)">D) Orange, Green, Violet</button>
+    </div>
+    <div class="iq-feedback" id="iq2-1-fb"></div>
+  </div>
+
+  <!-- INLINE Q 2.2 -->
+  <div class="inline-q">
+    <h4>✅ Check Your Understanding — Q2</h4>
+    <p>What colour is produced when red light and green light are added together?</p>
+    <div class="iq-opts" id="iq2-2">
+      <button class="iq-opt" onclick="checkInlineQ('iq2-2',0,'iq2-2-fb',1)">A) White</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq2-2',1,'iq2-2-fb',1)">B) Yellow</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq2-2',2,'iq2-2-fb',1)">C) Cyan</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq2-2',3,'iq2-2-fb',1)">D) Magenta</button>
+    </div>
+    <div class="iq-feedback" id="iq2-2-fb"></div>
+  </div>
+
+  <!-- INLINE Q 2.3 -->
+  <div class="inline-q">
+    <h4>✅ Check Your Understanding — Q3</h4>
+    <p>A red filter is placed in front of white light. What happens to the other six colours of light?</p>
+    <div class="iq-opts" id="iq2-3">
+      <button class="iq-opt" onclick="checkInlineQ('iq2-3',0,'iq2-3-fb',2)">A) They are all transmitted through the filter</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq2-3',1,'iq2-3-fb',2)">B) They are all reflected off the filter</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq2-3',2,'iq2-3-fb',2)">C) They are all absorbed by the filter</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq2-3',3,'iq2-3-fb',2)">D) They are split into more colours</button>
+    </div>
+    <div class="iq-feedback" id="iq2-3-fb"></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn prev" onclick="updateTab(1)">← 6.3 Rainbows</button>
+    <button class="nav-btn next" onclick="updateTab(3)">6.5 Galaxies →</button>
+  </div>
+</div>
+
+<!-- ===== SEC 3: 6.5 GALAXIES ===== -->
+<div class="section" id="sec-3">
+  <div class="section-hero">
+    <span class="hero-icon">🌌</span>
+    <h1>6.5 Galaxies</h1>
+    <p>The Milky Way, galaxy shapes and what galaxies are made of</p>
+  </div>
+
+  <div class="keywords">
+    <span class="kw">galaxy</span><span class="kw">spiral</span><span class="kw">elliptical</span><span class="kw">irregular</span><span class="kw">stellar dust</span><span class="kw">universe</span>
+  </div>
+
+  <div class="card card-accent">
+    <h2>The Milky Way</h2>
+    <p>Our galaxy is called the <strong>Milky Way</strong>. On a clear night, far from city lights, you can see it as a milky band stretching across the sky. The word 'galaxy' comes from a Greek word meaning <em>milky</em>.</p>
+    <div class="alert fact" style="margin-top:10px;">
+      <span class="alert-icon">⭐</span>
+      <span class="alert-text">The Milky Way contains an estimated <strong>250,000,000 stars</strong> — including our own Sun. It is a <strong>spiral galaxy</strong>. Because we live inside it, we can only see one arm of the spiral from Earth.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Shapes of Galaxies</h2>
+    <p>Galaxies across the universe are classified into three main shapes:</p>
+    <div class="galaxy-grid">
+      <div class="galaxy-card">
+        <div class="galaxy-shape">
+          <svg width="70" height="70" viewBox="0 0 70 70"><ellipse cx="35" cy="35" rx="30" ry="14" fill="none" stroke="var(--cyan)" stroke-width="1.5"/><line x1="5" y1="35" x2="65" y2="35" stroke="var(--cyan)" stroke-width=".8" opacity=".5"/><ellipse cx="35" cy="35" rx="12" ry="10" fill="rgba(0,212,255,.2)" stroke="var(--cyan)" stroke-width="1"/><path d="M35,21 Q50,28 65,35 Q50,42 35,35" fill="rgba(0,212,255,.15)" stroke="var(--cyan)" stroke-width=".8"/><path d="M35,21 Q20,28 5,35 Q20,42 35,35" fill="rgba(0,212,255,.15)" stroke="var(--cyan)" stroke-width=".8"/></svg>
+        </div>
+        <h4>Spiral</h4>
+        <p>Arms wind out from a bright centre. Our Milky Way is this shape.</p>
+      </div>
+      <div class="galaxy-card">
+        <div class="galaxy-shape">
+          <svg width="70" height="70" viewBox="0 0 70 70"><ellipse cx="35" cy="35" rx="28" ry="18" fill="rgba(192,132,252,.25)" stroke="var(--violet)" stroke-width="1.5"/><ellipse cx="35" cy="35" rx="14" ry="9" fill="rgba(192,132,252,.4)" stroke="var(--violet)" stroke-width="1"/></svg>
+        </div>
+        <h4>Elliptical</h4>
+        <p>Oval or egg-shaped. Older, redder stars. The nearest galaxy (Canis Major Dwarf) is this shape.</p>
+      </div>
+      <div class="galaxy-card">
+        <div class="galaxy-shape">
+          <svg width="70" height="70" viewBox="0 0 70 70"><circle cx="22" cy="22" r="10" fill="rgba(255,140,66,.25)" stroke="var(--orange)" stroke-width="1.2"/><circle cx="50" cy="30" r="8" fill="rgba(255,140,66,.2)" stroke="var(--orange)" stroke-width="1.2"/><circle cx="30" cy="50" r="12" fill="rgba(255,140,66,.3)" stroke="var(--orange)" stroke-width="1.2"/><circle cx="55" cy="52" r="6" fill="rgba(255,140,66,.2)" stroke="var(--orange)" stroke-width="1"/></svg>
+        </div>
+        <h4>Irregular</h4>
+        <p>No definite shape. Often formed when galaxies collide or interact.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What Are Galaxies Made Of?</h2>
+    <p>Galaxies are held together by <strong>gravity</strong> and contain:</p>
+    <div class="info-grid">
+      <div class="info-tile"><div class="tile-icon">💫</div><h4>Stars</h4><p>Billions of stars, including suns like our own</p></div>
+      <div class="info-tile"><div class="tile-icon">🪐</div><h4>Solar Systems</h4><p>Stars with orbiting planets and moons</p></div>
+      <div class="info-tile"><div class="tile-icon">☁️</div><h4>Gas</h4><p>Vast clouds of gas spread throughout the galaxy</p></div>
+      <div class="info-tile"><div class="tile-icon">🌫️</div><h4>Stellar Dust</h4><p>Fine dust particles found throughout space — Earth travels through a cloud of it!</p></div>
+    </div>
+
+    <div class="asteroid-facts" style="margin-top:14px;">
+      <div class="af"><div class="num">250M</div><p>Estimated stars in the Milky Way</p></div>
+      <div class="af"><div class="num">100B</div><p>Estimated galaxies in the universe</p></div>
+      <div class="af"><div class="num">>100K yrs</div><p>To cross the Milky Way at the speed of light</p></div>
+    </div>
+  </div>
+
+  <!-- INLINE Q 3.1 -->
+  <div class="inline-q">
+    <h4>✅ Check Your Understanding — Q1</h4>
+    <p>What shape is the Milky Way galaxy?</p>
+    <div class="iq-opts" id="iq3-1">
+      <button class="iq-opt" onclick="checkInlineQ('iq3-1',0,'iq3-1-fb',2)">A) Elliptical</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq3-1',1,'iq3-1-fb',2)">B) Irregular</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq3-1',2,'iq3-1-fb',2)">C) Spiral</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq3-1',3,'iq3-1-fb',2)">D) Circular</button>
+    </div>
+    <div class="iq-feedback" id="iq3-1-fb"></div>
+  </div>
+
+  <!-- INLINE Q 3.2 -->
+  <div class="inline-q">
+    <h4>✅ Check Your Understanding — Q2</h4>
+    <p>What force holds all the parts of a galaxy together?</p>
+    <div class="iq-opts" id="iq3-2">
+      <button class="iq-opt" onclick="checkInlineQ('iq3-2',0,'iq3-2-fb',1)">A) Magnetism</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq3-2',1,'iq3-2-fb',1)">B) Gravity</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq3-2',2,'iq3-2-fb',1)">C) Stellar dust</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq3-2',3,'iq3-2-fb',1)">D) Friction</button>
+    </div>
+    <div class="iq-feedback" id="iq3-2-fb"></div>
+  </div>
+
+  <!-- INLINE Q 3.3 -->
+  <div class="inline-q">
+    <h4>✅ Check Your Understanding — Q3</h4>
+    <p>Which of the following correctly lists what galaxies are made of?</p>
+    <div class="iq-opts" id="iq3-3">
+      <button class="iq-opt" onclick="checkInlineQ('iq3-3',0,'iq3-3-fb',2)">A) Stars and solar systems only</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq3-3',1,'iq3-3-fb',2)">B) Gas and stellar dust only</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq3-3',2,'iq3-3-fb',2)">C) Stellar dust, gas, stars and solar systems</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq3-3',3,'iq3-3-fb',2)">D) Rocks, ice and solar systems</button>
+    </div>
+    <div class="iq-feedback" id="iq3-3-fb"></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn prev" onclick="updateTab(2)">← 6.4 Colours</button>
+    <button class="nav-btn next" onclick="updateTab(4)">6.6 Asteroids →</button>
+  </div>
+</div>
+
+<!-- ===== SEC 4: 6.6 ROCKS IN SPACE ===== -->
+<div class="section" id="sec-4">
+  <div class="section-hero">
+    <span class="hero-icon">🪨</span>
+    <h1>6.6 Rocks in Space</h1>
+    <p>Asteroids, the asteroid belt and impacts on Earth</p>
+  </div>
+
+  <div class="keywords">
+    <span class="kw">asteroids</span><span class="kw">asteroid belt</span><span class="kw">craters</span><span class="kw">impacts</span>
+  </div>
+
+  <div class="card card-accent">
+    <h2>What Are Asteroids?</h2>
+    <p><strong>Asteroids</strong> are objects made from rock that orbit the Sun. They range from 2 metres across (the smallest studied) up to 975 km in diameter. Most asteroids are <strong>irregular in shape</strong> — scientists describe them as shaped like potatoes.</p>
+    <div class="info-grid">
+      <div class="info-tile"><div class="tile-icon">🔬</div><h4>Smallest studied</h4><p>Just 2 metres across</p></div>
+      <div class="info-tile"><div class="tile-icon">🪨</div><h4>Largest: Ceres</h4><p>975 km diameter — discovered in 1801</p></div>
+      <div class="info-tile"><div class="tile-icon">🥔</div><h4>Shape</h4><p>Most are irregular, like potatoes</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The Asteroid Belt</h2>
+    <p>Most asteroids in our Solar System orbit the Sun in the <strong>asteroid belt</strong> — the region between the orbits of <strong>Mars and Jupiter</strong>. There are millions of asteroids there.</p>
+    <div class="alert fact">
+      <span class="alert-icon">🔭</span>
+      <span class="alert-text">When <strong>Ceres</strong> was discovered in 1801, scientists first thought it was a new planet. But it was much smaller than any known planet, so the term <em>"asteroid"</em> was introduced. Ceres has a core, mantle and crust like some planets.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Asteroid Itokawa</h2>
+    <p>Itokawa is one of the <strong>smallest asteroids visited by a spacecraft</strong>. It is about 530 m long and 250 m wide. In 2005, a spacecraft collected surface samples — giving scientists evidence about how the Solar System formed.</p>
+    <p>Itokawa appears to be made from <strong>lumps of rock</strong> from other broken small planets or moons. Tidal forces from passing planets can change its shape because its gravity is too weak to hold pieces firmly together.</p>
+  </div>
+
+  <div class="card">
+    <h2>Asteroids and Earth</h2>
+    <p>Scientists estimate that a <strong>large asteroid impacts Earth on average every 130,000 years</strong>. Smaller asteroids hit far more frequently — but most break apart in the atmosphere.</p>
+    <div class="info-grid">
+      <div class="info-tile"><div class="tile-icon">🌍</div><h4>Earth's gravity</h4><p>Exerts a strong pull on passing asteroids</p></div>
+      <div class="info-tile"><div class="tile-icon">🔄</div><h4>Orbital paths</h4><p>Many asteroids have orbits that pass close to Earth</p></div>
+    </div>
+    <div class="alert warn" style="margin-top:10px;">
+      <span class="alert-icon">💥</span>
+      <span class="alert-text"><strong>The Tunguska Event (1908):</strong> A massive explosion over Siberia, Russia, flattened trees over 2,000 km². Evidence strongly suggests it was an <strong>asteroid impacting Earth's atmosphere</strong> — not a comet, bomb, or volcano.</span>
+    </div>
+  </div>
+
+  <!-- INLINE Q 4.1 -->
+  <div class="inline-q">
+    <h4>✅ Check Your Understanding — Q1</h4>
+    <p>Where are most asteroids in our Solar System found?</p>
+    <div class="iq-opts" id="iq4-1">
+      <button class="iq-opt" onclick="checkInlineQ('iq4-1',0,'iq4-1-fb',1)">A) Between Earth and Mars</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq4-1',1,'iq4-1-fb',1)">B) Between Mars and Jupiter</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq4-1',2,'iq4-1-fb',1)">C) Beyond Neptune</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq4-1',3,'iq4-1-fb',1)">D) Between Jupiter and Saturn</button>
+    </div>
+    <div class="iq-feedback" id="iq4-1-fb"></div>
+  </div>
+
+  <!-- INLINE Q 4.2 -->
+  <div class="inline-q">
+    <h4>✅ Check Your Understanding — Q2</h4>
+    <p>What is the name of the largest known asteroid?</p>
+    <div class="iq-opts" id="iq4-2">
+      <button class="iq-opt" onclick="checkInlineQ('iq4-2',0,'iq4-2-fb',2)">A) Itokawa</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq4-2',1,'iq4-2-fb',2)">B) Tunguska</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq4-2',2,'iq4-2-fb',2)">C) Ceres</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq4-2',3,'iq4-2-fb',2)">D) Jupiter</button>
+    </div>
+    <div class="iq-feedback" id="iq4-2-fb"></div>
+  </div>
+
+  <!-- INLINE Q 4.3 -->
+  <div class="inline-q">
+    <h4>✅ Check Your Understanding — Q3</h4>
+    <p>Why do asteroids sometimes impact with Earth? Select the best reason.</p>
+    <div class="iq-opts" id="iq4-3">
+      <button class="iq-opt" onclick="checkInlineQ('iq4-3',0,'iq4-3-fb',2)">A) Earth has no atmosphere to protect it</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq4-3',1,'iq4-3-fb',2)">B) Asteroids are attracted to water</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq4-3',2,'iq4-3-fb',2)">C) Earth's gravity pulls passing asteroids, and some have orbits near Earth</button>
+      <button class="iq-opt" onclick="checkInlineQ('iq4-3',3,'iq4-3-fb',2)">D) The Sun pushes asteroids toward Earth</button>
+    </div>
+    <div class="iq-feedback" id="iq4-3-fb"></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn prev" onclick="updateTab(3)">← 6.5 Galaxies</button>
+    <button class="nav-btn next" onclick="updateTab(5)">Match Activity →</button>
+  </div>
+</div>
+
+<!-- ===== SEC 5: MATCH ACTIVITY ===== -->
+<div class="section" id="sec-5">
+  <div class="section-hero">
+    <span class="hero-icon">🎯</span>
+    <h1>Match Activity</h1>
+    <p>Match each term to its correct definition</p>
+  </div>
+
+  <div class="card">
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px;">Click a term on the left, then click its matching definition on the right. You need <strong>5/6</strong> to move on.</p>
+
+    <div class="match-grid">
+      <div>
+        <h3>Terms</h3>
+        <div id="left-items"></div>
+      </div>
+      <div>
+        <h3>Definitions</h3>
+        <div id="right-items"></div>
+      </div>
+    </div>
+    <div class="match-feedback" id="matchFeedback"></div>
+    <button class="match-check-btn" id="matchCheckBtn" onclick="checkMatching()" style="display:none;">Check Answers ✓</button>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn prev" onclick="updateTab(4)">← 6.6 Asteroids</button>
+    <button class="nav-btn next" id="matchNextBtn" onclick="updateTab(6)" style="display:none;">Start Quiz →</button>
+  </div>
+</div>
+
+<!-- ===== SEC 6: QUIZ ===== -->
+<div class="section" id="sec-6">
+  <div class="quiz-header">
+    <h2>🧪 Final Quiz</h2>
+    <p>12 questions from all four topics — choose the best answer for each.</p>
+  </div>
+  <div id="quizArea"></div>
+  <button class="submit-btn" id="submitQuizBtn" onclick="submitModule()" style="display:none;">Submit Quiz 🚀</button>
+  <button class="review-btn" id="reviewBtn" onclick="reviewQuiz()" style="display:none;">Review Answers</button>
+  <div class="nav-row">
+    <button class="nav-btn prev" onclick="updateTab(5)">← Match Activity</button>
+    <span></span>
+  </div>
+</div>
+
+<!-- ===== SEC 7: RESULTS ===== -->
+<div class="section" id="sec-7">
+  <div class="results-hero">
+    <div class="score-ring" id="scoreRing" style="--pct:0%">
+      <div class="score-num" id="scoreNum">0/12</div>
+      <div class="score-label">Score</div>
+    </div>
+    <h2 id="resultsTitle">Well done!</h2>
+    <p id="resultsMsg">You completed the Light module.</p>
+  </div>
+
+  <div class="cert" id="certBox">
+    <h3>Certificate of Completion</h3>
+    <h2>Chapter 6 · Light</h2>
+    <p>Grade 7 Science &nbsp;·&nbsp; Stage 8</p>
+    <div class="cert-name" id="certName">—</div>
+    <div class="cert-stars" id="certStars">⭐⭐⭐</div>
+    <p id="certDate" style="font-size:.8rem;"></p>
+    <p style="font-size:.78rem;margin-top:10px;">Topics covered: Making Rainbows · Colours of Light · Galaxies · Rocks in Space</p>
+  </div>
+
+  <div style="text-align:center;">
+    <button class="print-btn" onclick="window.print()">🖨️ Print Certificate</button>
+    <button class="reset-btn" onclick="resetModule()">↺ Start Again</button>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<!-- FOOTER -->
+<footer class="app-footer">
+  <span>✏️</span><span>Ryan Rego</span>
+  <span style="color:var(--border);">|</span>
+  <span>2026</span>
+  <span style="color:var(--border);">|</span>
+  <span>Science &amp; Mathematics Resources</span>
+</footer>
+
+<script>
+// ==================== STATE ====================
+let state = {
+  unlocked: 0,
+  studentName: '',
+  studentSection: '',
+  quizAnswers: {},
+  quizScore: 0,
+  matchDone: false,
+  inlineAnswered: {}
+};
+
+const QUIZ = [
+  {q:"What name is given to the process of white light being split into different colours?",
+   opts:["Refraction","Reflection","Dispersion","Absorption"],ans:2,topic:"6.3"},
+  {q:"Which colour appears at the top (outermost) of a rainbow?",
+   opts:["Violet","Blue","Orange","Red"],ans:3,topic:"6.3"},
+  {q:"A triangular glass prism is used to demonstrate dispersion. Which colour is refracted through the largest angle?",
+   opts:["Red","Yellow","Green","Violet"],ans:3,topic:"6.3"},
+  {q:"What are the three primary colours of light?",
+   opts:["Red, Yellow, Blue","Cyan, Magenta, Yellow","Red, Green, Blue","Orange, Green, Violet"],ans:2,topic:"6.4"},
+  {q:"What colour is produced when blue light and green light are mixed together?",
+   opts:["Yellow","White","Magenta","Cyan"],ans:3,topic:"6.4"},
+  {q:"A yellow filter is placed in front of white light. What happens to the colours that are NOT yellow?",
+   opts:["They are transmitted","They are reflected","They are absorbed","They become white"],ans:2,topic:"6.4"},
+  {q:"Why does a red ball appear black when seen in green light?",
+   opts:["Green light makes all objects appear dark","Red objects reflect green light","Red objects only reflect red light and absorb other colours","The ball changes colour"],ans:2,topic:"6.4"},
+  {q:"What shape is the Milky Way galaxy?",
+   opts:["Elliptical","Spiral","Irregular","Circular"],ans:1,topic:"6.5"},
+  {q:"What force holds all the parts of a galaxy together?",
+   opts:["Magnetism","Electrical force","Gravity","Friction"],ans:2,topic:"6.5"},
+  {q:"Galaxies are made of stellar dust, gas, stars and solar systems. What is stellar dust?",
+   opts:["Dust from the Sun only","Dust left behind by comets","Fine dust particles found throughout space","Sand from asteroids"],ans:2,topic:"6.5"},
+  {q:"Where in the Solar System is the asteroid belt located?",
+   opts:["Between Earth and Mars","Between Mars and Jupiter","Between Jupiter and Saturn","Beyond Pluto"],ans:1,topic:"6.6"},
+  {q:"What is the name of the largest known asteroid?",
+   opts:["Itokawa","Europa","Ceres","Tunguska"],ans:2,topic:"6.6"}
+];
+
+const MATCH_PAIRS = [
+  {term:"Dispersion",def:"Splitting white light into its different colours"},
+  {term:"Spectrum",def:"The range of colours seen when white light is split"},
+  {term:"Triangular prism",def:"A solid glass shape used to demonstrate dispersion"},
+  {term:"Primary colours",def:"Red, green and blue — colours that make all other colours of light"},
+  {term:"Asteroid belt",def:"Region between the orbits of Mars and Jupiter"},
+  {term:"Galaxy",def:"A collection of stellar dust, gas, stars and solar systems held by gravity"}
+];
+
+const INLINE_ANSWERS = {
+  'iq1-1':{correct:1,explanation:"Dispersion is the correct term for white light splitting into colours. Refraction refers to light bending — it causes dispersion but is not the same thing."},
+  'iq1-2':{correct:3,explanation:"Violet is refracted through the largest angle. Red is refracted through the smallest angle. That's why violet appears at the bottom of the spectrum."},
+  'iq1-3':{correct:2,explanation:"You need the Sun behind you and rain/water drops in front. The drops disperse and reflect light back toward you. No sunlight = no rainbow (so never at night)."},
+  'iq2-1':{correct:1,explanation:"Red, green and blue are the primary colours of light. Note these are different from paint primaries (red, yellow, blue)."},
+  'iq2-2':{correct:1,explanation:"Red + Green = Yellow. Remember: red + blue = magenta, blue + green = cyan, and all three = white."},
+  'iq2-3':{correct:2,explanation:"A red filter absorbs all colours except red. Only red is transmitted. This is why filters are called 'subtraction' of light."},
+  'iq3-1':{correct:2,explanation:"The Milky Way is a spiral galaxy. Because we live inside it, we only see one arm — the milky band across the night sky."},
+  'iq3-2':{correct:1,explanation:"Gravity holds a galaxy together. Galaxies have enormous mass, creating very strong gravitational forces that keep stars, dust and gas together."},
+  'iq3-3':{correct:2,explanation:"Galaxies contain stellar dust, gas, stars and solar systems — all held together by gravity."},
+  'iq4-1':{correct:1,explanation:"The asteroid belt is between Mars and Jupiter. Most of the Solar System's millions of asteroids orbit there."},
+  'iq4-2':{correct:2,explanation:"Ceres is the largest asteroid (975 km diameter). Itokawa is one of the smallest visited (530 m long)."},
+  'iq4-3':{correct:2,explanation:"Two reasons: Earth's gravity pulls passing asteroids, and many asteroids have orbital paths that bring them relatively close to Earth."}
+};
+
+// ==================== STARS ====================
+function makeStars(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<120;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const sz=Math.random()*2.5+0.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${2+Math.random()*4}s;animation-delay:${Math.random()*4}s;`;
+    c.appendChild(s);
+  }
+}
+
+// ==================== TABS ====================
+function updateTab(n){
+  if(n>state.unlocked)return;
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+n).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+    b.classList.toggle('active',i===n);
+    b.classList.toggle('locked',i>state.unlocked);
+  });
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function unlock(n){
+  if(n>state.unlocked){
+    state.unlocked=n;
+    document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+      if(i<=n)b.classList.remove('locked');
+    });
+  }
+  saveState();
+}
+
+function updateProgress(){
+  const pct=Math.round((state.unlocked/7)*100);
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progLabel').textContent=pct+'% complete';
+}
+
+// ==================== START ====================
+function startModule(){
+  const n=document.getElementById('studentName').value.trim();
+  const s=document.getElementById('studentSection').value.trim();
+  if(!n){alert('Please enter your name to begin!');return;}
+  state.studentName=n;
+  state.studentSection=s;
+  document.getElementById('b0').classList.add('earned');
+  unlock(1);
+  updateTab(1);
+  saveState();
+}
+
+// ==================== INLINE Q ====================
+function checkInlineQ(groupId, chosen, fbId, correctIdx){
+  if(state.inlineAnswered[groupId])return;
+  state.inlineAnswered[groupId]=true;
+  const btns=document.querySelectorAll('#'+groupId+' .iq-opt');
+  btns.forEach(b=>b.disabled=true);
+  const info=INLINE_ANSWERS[groupId];
+  const isCorrect=(chosen===info.correct);
+  btns[info.correct].classList.add('correct-ans');
+  if(!isCorrect)btns[chosen].classList.add('wrong-ans');
+  const fb=document.getElementById(fbId);
+  fb.className='iq-feedback show '+(isCorrect?'correct':'wrong');
+  fb.textContent=(isCorrect?'✅ Correct! ':'❌ Not quite. ')+info.explanation;
+  saveState();
+  checkSectionUnlock();
+}
+
+function checkSectionUnlock(){
+  // After section 1 inline q answered, unlock section 2 etc.
+  const s1=['iq1-1','iq1-2','iq1-3'];
+  const s2=['iq2-1','iq2-2','iq2-3'];
+  const s3=['iq3-1','iq3-2','iq3-3'];
+  const s4=['iq4-1','iq4-2','iq4-3'];
+  const allSec1=s1.every(k=>state.inlineAnswered[k]);
+  const allSec2=s2.every(k=>state.inlineAnswered[k]);
+  const allSec3=s3.every(k=>state.inlineAnswered[k]);
+  const allSec4=s4.every(k=>state.inlineAnswered[k]);
+  if(allSec1){unlock(2);document.getElementById('b1').classList.add('earned');}
+  if(allSec2){unlock(3);document.getElementById('b2').classList.add('earned');}
+  if(allSec3){unlock(4);document.getElementById('b3').classList.add('earned');}
+  if(allSec4){unlock(5);document.getElementById('b4').classList.add('earned');initMatch();}
+}
+
+// ==================== FILTER DEMO ====================
+function showFilter(colour){
+  const r=document.getElementById('filterResult');
+  const configs={
+    'red':{bg:'linear-gradient(135deg,#cc0000,#ff4444)',text:'🔴 Red filter: only red light passes through. Other 6 colours absorbed.'},
+    'green':{bg:'linear-gradient(135deg,#006600,#44cc44)',text:'🟢 Green filter: only green light passes through. Other 6 colours absorbed.'},
+    'blue':{bg:'linear-gradient(135deg,#000099,#4444ff)',text:'🔵 Blue filter: only blue light passes through. Other 6 colours absorbed.'},
+    'yellow':{bg:'linear-gradient(135deg,#cc9900,#ffdd00)',text:'🟡 Yellow filter: only yellow light passes through. Other colours absorbed.'},
+    'none':{bg:'linear-gradient(90deg,#e00,#f70,#fd0,#0b0,#00d,#408,#80f)',text:'White light — all 7 colours of the spectrum present.'}
+  };
+  const cfg=configs[colour];
+  r.style.background=cfg.bg;
+  r.innerHTML=`<p style="color:#fff;text-shadow:0 1px 4px #0009;font-weight:700;">${cfg.text}</p>`;
+}
+
+// ==================== MATCH GAME ====================
+let matchState={selectedLeft:null,matched:{}};
+
+function initMatch(){
+  if(document.getElementById('left-items').children.length>0)return;
+  const lefts=[...MATCH_PAIRS].map(p=>p.term);
+  const rights=[...MATCH_PAIRS].map(p=>p.def);
+  // shuffle
+  rights.sort(()=>Math.random()-.5);
+  lefts.forEach((t,i)=>{
+    const el=document.createElement('div');
+    el.className='match-item';
+    el.textContent=t;
+    el.dataset.val=t;
+    el.onclick=()=>clickMatchLeft(t,el);
+    document.getElementById('left-items').appendChild(el);
+  });
+  rights.forEach(d=>{
+    const el=document.createElement('div');
+    el.className='match-item';
+    el.textContent=d;
+    el.dataset.val=d;
+    el.onclick=()=>clickMatchRight(d,el);
+    document.getElementById('right-items').appendChild(el);
+  });
+}
+
+function clickMatchLeft(val,el){
+  if(el.classList.contains('matched-correct'))return;
+  document.querySelectorAll('#left-items .match-item').forEach(b=>b.classList.remove('selected-left'));
+  el.classList.add('selected-left');
+  matchState.selectedLeft=val;
+}
+
+function clickMatchRight(val,el){
+  if(!matchState.selectedLeft||el.classList.contains('matched-correct'))return;
+  const correctDef=MATCH_PAIRS.find(p=>p.term===matchState.selectedLeft)?.def;
+  if(val===correctDef){
+    // match!
+    el.classList.remove('selected-right');
+    el.classList.add('matched-correct');
+    const leftEl=[...document.querySelectorAll('#left-items .match-item')].find(b=>b.dataset.val===matchState.selectedLeft);
+    if(leftEl){leftEl.classList.remove('selected-left');leftEl.classList.add('matched-correct');}
+    matchState.matched[matchState.selectedLeft]=val;
+    matchState.selectedLeft=null;
+    const count=Object.keys(matchState.matched).length;
+    document.getElementById('matchFeedback').textContent=`✅ ${count} / ${MATCH_PAIRS.length} matched!`;
+    if(count>=MATCH_PAIRS.length){
+      document.getElementById('matchFeedback').textContent='🎉 All matched! Well done!';
+      state.matchDone=true;
+      unlock(6);
+      document.getElementById('matchNextBtn').style.display='block';
+      buildQuiz();
+      saveState();
+    }
+  } else {
+    el.classList.add('matched-wrong');
+    const leftEl=[...document.querySelectorAll('#left-items .match-item')].find(b=>b.dataset.val===matchState.selectedLeft);
+    if(leftEl)leftEl.classList.add('matched-wrong');
+    setTimeout(()=>{
+      el.classList.remove('matched-wrong','selected-right');
+      if(leftEl)leftEl.classList.remove('matched-wrong','selected-left');
+      matchState.selectedLeft=null;
+    },600);
+    document.getElementById('matchFeedback').textContent='❌ Not a match — try again!';
+  }
+}
+
+// ==================== QUIZ ====================
+function buildQuiz(){
+  if(document.getElementById('quizArea').children.length>0)return;
+  const area=document.getElementById('quizArea');
+  QUIZ.forEach((q,qi)=>{
+    const div=document.createElement('div');
+    div.className='quiz-q';
+    div.id='qq-'+qi;
+    div.innerHTML=`<div class="q-count">Q${qi+1} of ${QUIZ.length} · Topic ${q.topic}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="quiz-opts">
+      ${q.opts.map((o,oi)=>`<button class="quiz-opt" id="qo-${qi}-${oi}" onclick="pickAnswer(${qi},${oi})">${String.fromCharCode(65+oi)}) ${o}</button>`).join('')}
+    </div>`;
+    area.appendChild(div);
+  });
+  document.getElementById('submitQuizBtn').style.display='block';
+}
+
+function pickAnswer(qi,oi){
+  if(state.quizAnswers[qi]!==undefined)return;
+  state.quizAnswers[qi]=oi;
+  document.querySelectorAll(`#qq-${qi} .quiz-opt`).forEach((b,i)=>b.classList.toggle('selected',i===oi));
+  saveState();
+  const answered=Object.keys(state.quizAnswers).length;
+  if(answered===QUIZ.length){document.getElementById('reviewBtn').style.display='block';}
+}
+
+function reviewQuiz(){
+  QUIZ.forEach((q,qi)=>{
+    const chosen=state.quizAnswers[qi];
+    if(chosen===undefined)return;
+    document.querySelectorAll(`#qq-${qi} .quiz-opt`).forEach((b,i)=>{
+      b.disabled=true;
+      if(i===q.ans)b.classList.add('correct-ans');
+      else if(i===chosen&&chosen!==q.ans)b.classList.add('wrong-ans');
+    });
+  });
+}
+
+function submitModule(){
+  let score=0;
+  QUIZ.forEach((q,qi)=>{if(state.quizAnswers[qi]===q.ans)score++;});
+  state.quizScore=score;
+  reviewQuiz();
+  document.getElementById('submitQuizBtn').style.display='none';
+  unlock(7);
+  updateTab(7);
+  showResults(score);
+  saveState();
+}
+
+// ==================== RESULTS ====================
+function showResults(score){
+  const pct=Math.round((score/QUIZ.length)*100);
+  document.getElementById('scoreRing').style.setProperty('--pct',pct+'%');
+  document.getElementById('scoreNum').textContent=score+'/'+QUIZ.length;
+  let title,msg,stars;
+  if(score>=11){title='Outstanding! 🌟';msg='You have mastered all four Light topics. Excellent work!';stars='⭐⭐⭐⭐⭐';}
+  else if(score>=9){title='Great Work! 🎉';msg='A very strong performance across all topics.';stars='⭐⭐⭐⭐';}
+  else if(score>=7){title='Good Job! 👍';msg='Solid understanding — keep reviewing the tricky parts!';stars='⭐⭐⭐';}
+  else if(score>=5){title='Keep Trying! 💪';msg='You are making progress. Review your notes and try again.';stars='⭐⭐';}
+  else{title='More Practice Needed!';msg='Review all four topics and try again.';stars='⭐';}
+  document.getElementById('resultsTitle').textContent=title;
+  document.getElementById('resultsMsg').textContent=msg;
+  document.getElementById('certStars').textContent=stars;
+  document.getElementById('certName').textContent=state.studentName||'Student';
+  document.getElementById('certDate').textContent='Completed: '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('b5').classList.add('earned');
+  launchConfetti();
+}
+
+// ==================== CONFETTI ====================
+function launchConfetti(){
+  const colours=['#ff4d6d','#ff8c42','#ffd60a','#48e080','#4d7cff','#c084fc','#00d4ff'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${colours[Math.floor(Math.random()*colours.length)]};--dur:${1+Math.random()*1.5}s;animation-delay:${Math.random()*.8}s;transform:rotate(${Math.random()*360}deg);width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>0.5?'50%':'2px'}`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(1+Math.random()*1.5+0.8)*1000+500);
+  }
+}
+
+// ==================== PERSIST ====================
+function saveState(){
+  try{localStorage.setItem('gr7_light_v1',JSON.stringify(state));}catch(e){}
+}
+
+function loadState(){
+  try{
+    const s=localStorage.getItem('gr7_light_v1');
+    if(s)state=JSON.parse(s);
+  }catch(e){}
+}
+
+function resetModule(){
+  if(!confirm('Reset all progress and start again?'))return;
+  localStorage.removeItem('gr7_light_v1');
+  location.reload();
+}
+
+// ==================== RESTORE STATE ====================
+function restoreUI(){
+  if(state.unlocked<1)return;
+  // unlock tabs
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+    if(i<=state.unlocked)b.classList.remove('locked');
+  });
+  // badges
+  const badgeMap={'b0':1,'b1':2,'b2':3,'b3':4,'b4':5,'b5':7};
+  Object.entries(badgeMap).forEach(([id,needed])=>{
+    if(state.unlocked>=needed)document.getElementById(id).classList.add('earned');
+  });
+  // inline questions
+  Object.keys(state.inlineAnswered).forEach(gid=>{
+    const info=INLINE_ANSWERS[gid];
+    if(!info)return;
+    const btns=document.querySelectorAll('#'+gid+' .iq-opt');
+    if(!btns.length)return;
+    btns.forEach(b=>b.disabled=true);
+    btns[info.correct].classList.add('correct-ans');
+    const fbId=gid+'-fb';
+    const fb=document.getElementById(fbId);
+    if(fb){fb.className='iq-feedback show correct';fb.textContent='✅ Answered: '+info.explanation;}
+  });
+  // match
+  if(state.unlocked>=5)initMatch();
+  if(state.matchDone){
+    document.getElementById('matchNextBtn').style.display='block';
+    document.getElementById('matchFeedback').textContent='🎉 All matched!';
+  }
+  // quiz
+  if(state.unlocked>=6){
+    buildQuiz();
+    Object.entries(state.quizAnswers).forEach(([qi,oi])=>{
+      document.querySelectorAll(`#qq-${qi} .quiz-opt`).forEach((b,i)=>b.classList.toggle('selected',i===oi));
+    });
+  }
+  // results
+  if(state.unlocked>=7)showResults(state.quizScore);
+  // restore name fields
+  if(state.studentName)document.getElementById('studentName').value=state.studentName;
+  if(state.studentSection)document.getElementById('studentSection').value=state.studentSection;
+  updateProgress();
+}
+
+// ==================== INIT ====================
+function init(){
+  makeStars();
+  loadState();
+  if(state.unlocked>=1){
+    restoreUI();
+    updateTab(Math.min(state.unlocked,7));
+  }else{
+    updateTab(0);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
